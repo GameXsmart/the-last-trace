@@ -41,17 +41,23 @@ Any other static server works too (`python -m http.server`), you just lose cross
 The relay serves the game **and** carries co-op from one process, so hosting is one service and
 there is nothing to build and nothing to install.
 
-**Render** — push to a repo, "New Web Service", point it at the repo. `render.yaml` is already
-here, so it will pick up the settings itself. Free tier is fine.
+**Render — recommended.** Push to a repo, then New → Web Service → point it at the repo.
+`render.yaml` is already here so there is nothing to fill in. No credit card, no CLI.
 
-**Railway** — "Deploy from repo". It reads `package.json` and runs `npm start`. Nothing to
-configure.
+The free tier sleeps after ~15 minutes idle and takes about 50 seconds to wake. That matters less
+than it sounds: the same process serves the game *and* the relay, so a cold service just means the
+page takes a moment to load — the browser's own loading spinner, not a game that appears broken.
+One person pays it once, and the open WebSocket keeps the service awake for everyone for the rest
+of the session.
 
-**Fly.io** — `fly launch --no-deploy` (adopts `fly.toml`), change `app` to a free name, then
-`fly deploy`.
+**Fly.io** — `fly launch --no-deploy` (adopts `fly.toml`), rename the app, `fly deploy`. No cold
+start, because `fly.toml` pins `min_machines_running = 1`. Wants a card on file and a CLI install.
 
-Any of the three, the port comes from `$PORT` automatically and TLS is terminated for you — the
-client switches to `wss://` on its own.
+**Railway** — "Deploy from repo". Reads `package.json`, runs `npm start`. No sleeping, but the free
+allowance is trial credit that runs out.
+
+On all three the port comes from `$PORT` automatically and TLS is terminated for you — the client
+switches to `wss://` on its own.
 
 ### A note on Vercel and other static hosts
 
