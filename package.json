@@ -1,0 +1,16 @@
+{
+  "name": "the-last-trace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A detective investigation game for the browser. Three cases, solo or co-operative.",
+  "license": "MIT",
+  "main": "server/relay.js",
+  "scripts": {
+    "start": "node server/relay.js",
+    "dev": "node server/relay.js 8080"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,23 @@
+# Fly.io. `fly launch --no-deploy` will adopt this, then `fly deploy`.
+# Change `app` to a name nobody has taken.
+app = "the-last-trace"
+primary_region = "lhr"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Co-op holds a WebSocket open, so a machine must not be stopped underneath
+  # a live team room. Keep one running.
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

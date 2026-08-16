@@ -1,0 +1,15 @@
+# Render blueprint. Point Render at this repository and it will find this file.
+# One web service serves the game and relays co-op traffic from the same process,
+# which is why cross-device play works here and does not on a static-only host.
+services:
+  - type: web
+    name: the-last-trace
+    runtime: node
+    plan: free
+    # No dependencies to install — the relay uses Node's own modules only.
+    buildCommand: "echo 'no build step'"
+    startCommand: "node server/relay.js"
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"

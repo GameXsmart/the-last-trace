@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE LAST TRACE — Investigation Terminal</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/panels.css">
+<link rel="stylesheet" href="css/coop.css">
+</head>
+<body>
+
+<div id="boot" class="boot">
+  <div class="boot-inner">
+    <div class="boot-seal"></div>
+    <pre id="bootlog" class="bootlog"></pre>
+  </div>
+</div>
+
+<!-- ============ TITLE SCREEN ============ -->
+<section id="screen-title" class="screen">
+  <div class="title-vignette"></div>
+  <div class="title-grain"></div>
+  <div class="title-wrap">
+    <div class="title-kicker">CASE MANAGEMENT &amp; FORENSIC TERMINAL — DIVISION 9</div>
+    <h1 class="title-main">THE LAST<span class="tm-accent">TRACE</span></h1>
+    <div class="title-rule"></div>
+    <p class="title-sub">Three investigations. No confessions. Only what the evidence will bear.</p>
+    <nav class="title-menu">
+      <button class="tbtn" data-act="continue" id="btn-continue"><span class="tbtn-i">▸</span> CONTINUE INVESTIGATION <em id="continue-label"></em></button>
+      <button class="tbtn" data-act="new"><span class="tbtn-i">▸</span> NEW INVESTIGATION</button>
+      <button class="tbtn" data-act="files"><span class="tbtn-i">▸</span> CASE FILES</button>
+      <button class="tbtn coop" data-act="coop"><span class="tbtn-i">▸</span> CO-OP INVESTIGATION <em id="coop-label"></em></button>
+      <button class="tbtn" data-act="howto"><span class="tbtn-i">▸</span> HOW TO PLAY</button>
+      <button class="tbtn" data-act="stats"><span class="tbtn-i">▸</span> SERVICE RECORD</button>
+      <button class="tbtn" data-act="settings"><span class="tbtn-i">▸</span> SETTINGS</button>
+    </nav>
+    <div class="title-foot">
+      <span id="title-clock"></span> · <span id="title-rank">PROBATIONER</span> · <span class="cl">CONFIDENTIAL</span>
+      <span class="title-kbd">Ctrl/⌘+K — command bar</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE SELECT ============ -->
+<section id="screen-files" class="screen">
+  <header class="subhead">
+    <button class="ghost-btn" data-nav="title">‹ BACK</button>
+    <h2>CASE FILES</h2>
+    <div class="subhead-right"><span class="stamp small">ACTIVE ARCHIVE</span></div>
+  </header>
+  <div id="case-grid" class="case-grid"></div>
+</section>
+
+<!-- ============ HOW TO PLAY ============ -->
+<section id="screen-howto" class="screen">
+  <header class="subhead">
+    <button class="ghost-btn" data-nav="title">‹ BACK</button>
+    <h2>HOW TO PLAY</h2><div class="subhead-right"></div>
+  </header>
+  <div class="doc-page howto" id="howto-body"></div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section id="screen-settings" class="screen">
+  <header class="subhead">
+    <button class="ghost-btn" data-nav="title">‹ BACK</button>
+    <h2>SETTINGS</h2><div class="subhead-right"></div>
+  </header>
+  <div class="doc-page" id="settings-body"></div>
+</section>
+
+<!-- ============ SERVICE RECORD ============ -->
+<section id="screen-stats" class="screen">
+  <header class="subhead">
+    <button class="ghost-btn" data-nav="title">‹ BACK</button>
+    <h2>SERVICE RECORD</h2><div class="subhead-right"></div>
+  </header>
+  <div class="doc-page" id="stats-body"></div>
+</section>
+
+<!-- ============ CASE INTRO ============ -->
+<section id="screen-intro" class="screen">
+  <div class="intro-stage">
+    <div class="intro-scanlines"></div>
+    <div id="intro-content" class="intro-content"></div>
+    <div class="intro-controls">
+      <button class="ghost-btn" id="intro-skip">SKIP BRIEFING</button>
+      <button class="tbtn compact" id="intro-next">CONTINUE ▸</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAIN DASHBOARD ============ -->
+<section id="screen-game" class="screen">
+  <header class="topbar">
+    <button class="icon-btn" id="nav-toggle" title="Menu">☰</button>
+    <div class="topbar-case">
+      <span class="tb-no" id="tb-caseno">CASE —</span>
+      <span class="tb-title" id="tb-casetitle">—</span>
+    </div>
+    <div class="topbar-meta">
+      <button class="tb-chip act coop-chip" id="tb-coop" title="Co-op status — click for the squad room">◌ SOLO</button>
+      <span class="tb-chip" id="tb-evidence" title="Evidence discovered" data-hide-sm>EV 0/0</span>
+      <span class="tb-chip" id="tb-timer" title="Investigation time">00:00:00</span>
+      <button class="tb-chip act" id="tb-hint" title="Request guidance">HINT</button>
+      <button class="tb-chip act danger" id="tb-accuse" title="File an accusation">ACCUSE</button>
+      <button class="icon-btn" id="tb-menu" title="Case menu">⋯</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <nav class="sidenav" id="sidenav"></nav>
+    <main class="panel-host" id="panel-host"></main>
+  </div>
+  <div class="scrim" id="nav-scrim"></div>
+</section>
+
+<!-- ============ OVERLAYS ============ -->
+<div id="modal-root" class="modal-root"></div>
+<div id="toast-root" class="toast-root"></div>
+<div id="newev-root" class="newev-root"></div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script src="js/util.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/portrait.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/net.js"></script>
+<script src="js/coop.js"></script>
+<script src="js/lobby.js"></script>
+
+<script src="js/panels/overview.js"></script>
+<script src="js/panels/scene.js"></script>
+<script src="js/panels/evidence.js"></script>
+<script src="js/panels/documents.js"></script>
+<script src="js/panels/forensics.js"></script>
+<script src="js/panels/prints.js"></script>
+<script src="js/panels/suspects.js"></script>
+<script src="js/panels/testimony.js"></script>
+<script src="js/panels/question.js"></script>
+<script src="js/panels/timeline.js"></script>
+<script src="js/panels/deduce.js"></script>
+<script src="js/panels/relations.js"></script>
+<script src="js/panels/board.js"></script>
+<script src="js/panels/notes.js"></script>
+<script src="js/panels/conclusions.js"></script>
+<script src="js/panels/team.js"></script>
+<script src="js/accuse.js"></script>
+
+<script src="js/cases/case1.js"></script>
+<script src="js/cases/case2.js"></script>
+<script src="js/cases/case3.js"></script>
+
+<script src="js/app.js"></script>
+</body>
+</html>
